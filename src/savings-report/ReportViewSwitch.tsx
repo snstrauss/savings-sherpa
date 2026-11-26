@@ -1,0 +1,29 @@
+import { useId } from "react";
+
+export type ReportView = "purpose" | "product-type";
+
+const viewOptions: ReadonlyArray<{ value: ReportView; label: string }> = [
+  { value: "purpose", label: "לפי ייעוד" },
+  { value: "product-type", label: "לפי סוג מוצר" },
+];
+
+export function ReportViewSwitch({ view, onChange }: { view: ReportView; onChange: (view: ReportView) => void }) {
+  const groupName = useId();
+
+  return (
+    <div className="view-switch" role="radiogroup" aria-label="אופן תצוגה">
+      {viewOptions.map(({ value, label }) => (
+        <label key={value}>
+          <input
+            name={groupName}
+            type="radio"
+            value={value}
+            checked={view === value}
+            onChange={() => onChange(value)}
+          />
+          <span>{label}</span>
+        </label>
+      ))}
+    </div>
+  );
+}

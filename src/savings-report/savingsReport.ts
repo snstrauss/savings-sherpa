@@ -1,4 +1,4 @@
-import fixture from "../data/savings-sherpa-mock-data.json";
+import fixture from "../../data/savings-sherpa-mock-data.json";
 
 type ProductType = keyof typeof fixture.labelsHe.productTypes;
 

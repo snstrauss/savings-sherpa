@@ -1,0 +1,44 @@
+.purpose-breakdown {
+  display: grid;
+  gap: 12px;
+}
+
+.purpose-breakdown > h2 {
+  font-family: var(--display-font);
+  font-size: clamp(30px, 3vi, 38px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.purpose-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  list-style: none;
+}
+
+.purpose-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px 25px 25px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  background: var(--surface-card);
+  font-size: 17px;
+}
+
+.purpose-card > p { color: var(--text-secondary); }
+.purpose-card h3 { font-size: 22px; }
+.purpose-card .balance-amount { color: inherit; font-size: clamp(36px, 4vi, 48px); }
+.purpose-card .purpose-count { font-size: 16px; font-weight: 500; }
+
+@media (max-width: 850px) {
+  .purpose-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .purpose-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .purpose-card { padding: 18px 20px; }
+}
