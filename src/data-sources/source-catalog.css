@@ -1,0 +1,47 @@
+.source-catalog {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+}
+
+.source-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  padding: 20px 24px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--surface-card);
+}
+
+.source-description { display: grid; gap: 4px; }
+.source-description h2 { font-size: 20px; }
+.source-description p, .source-status { color: var(--text-secondary); }
+
+.source-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.source-status { font-size: 15px; font-weight: 500; }
+
+.source-actions button {
+  min-block-size: 44px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--surface-brand);
+  color: var(--text-on-brand);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.source-actions button:hover { text-decoration: underline; }
+
+@media (max-width: 600px) {
+  .source-card { flex-direction: column; align-items: flex-start; padding: 16px 18px; }
+}

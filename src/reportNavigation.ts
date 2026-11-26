@@ -21,3 +21,7 @@ export function overviewHref(scenarioId: string, view: ReportView) {
 export function holdingsHref(scenarioId: string, type: string) {
   return `?${new URLSearchParams({ scenario: scenarioId, screen: "holdings", type })}`;
 }
+
+export function sourcesHref(scenarioId: string, view: ReportView) {
+  return `?${new URLSearchParams({ scenario: scenarioId, view, screen: "sources" })}`;
+}

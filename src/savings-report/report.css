@@ -44,6 +44,27 @@
   font-size: 15px;
 }
 
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.site-nav a {
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.site-nav a[aria-current] {
+  background: var(--surface-note);
+  color: var(--surface-brand);
+  font-weight: 700;
+}
+
+.site-nav a:hover { text-decoration: underline; }
+
 .view-switch {
   display: flex;
   justify-self: start;
@@ -150,6 +171,7 @@
   }
 
   .wordmark { font-size: 19px; }
+  .site-nav { order: 1; flex-basis: 100%; }
   .report-meta { gap: 9px; }
   .report-meta, .report-meta time { font-size: 13px; }
   .report-meta time { padding-inline-start: 9px; }

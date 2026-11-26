@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { overviewHref, type ReportLocation, type ReportView } from "./reportNavigation";
+import { overviewHref, sourcesHref, type ReportLocation, type ReportView } from "./reportNavigation";
+import { SourcesPage } from "./data-sources/SourcesPage";
 import { ReportHeader } from "./savings-report/ReportHeader";
 import { ReportOverview } from "./savings-report/ReportOverview";
 import { ProductTypeDetail } from "./savings-report/by-product-type/ProductTypeDetail";
@@ -12,6 +13,7 @@ type AppProps = {
 
 export function App({ report, location }: AppProps) {
   const [view, setView] = useState(location.view);
+  const showingSources = location.screen === "sources";
 
   function selectView(nextView: ReportView) {
     window.history.replaceState(window.history.state, "", overviewHref(report.scenarioId, nextView));
@@ -20,9 +22,16 @@ export function App({ report, location }: AppProps) {
 
   return (
     <>
-      <ReportHeader report={report} />
+      <ReportHeader
+        report={report}
+        overviewUrl={overviewHref(report.scenarioId, view)}
+        sourcesUrl={sourcesHref(report.scenarioId, view)}
+        showingSources={showingSources}
+      />
       <main className="page-content">
-        <SavingsScreen report={report} location={location} view={view} onViewChange={selectView} />
+        {showingSources
+          ? <SourcesPage />
+          : <SavingsScreen report={report} location={location} view={view} onViewChange={selectView} />}
       </main>
     </>
   );
