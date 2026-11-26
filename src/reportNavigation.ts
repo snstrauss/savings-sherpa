@@ -1,4 +1,4 @@
-export type ReportView = "purpose" | "product-type" | "provider";
+export type ReportView = "access" | "purpose" | "product-type" | "provider";
 
 export function readReportLocation(search: string) {
   const params = new URLSearchParams(search);
@@ -12,14 +12,13 @@ export function readReportLocation(search: string) {
 }
 
 function readOverviewView(view: string | null): ReportView {
-  return view === "product-type" || view === "provider" ? view : "purpose";
+  return view === "purpose" || view === "product-type" || view === "provider" ? view : "access";
 }
 
 export type ReportLocation = ReturnType<typeof readReportLocation>;
 
 export function overviewHref(scenarioId: string, view: ReportView) {
-  const params = new URLSearchParams({ scenario: scenarioId });
-  if (view !== "purpose") params.set("view", view);
+  const params = new URLSearchParams({ scenario: scenarioId, view });
   return `?${params}`;
 }
 

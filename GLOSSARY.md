@@ -21,3 +21,11 @@ The amount recorded for a savings product as of the report date. Zero is a repor
 
 **Partial total**  
 The sum of the known balances for a set of products when at least one product in that set has no reported balance.
+
+**Access portion**
+
+A part of a savings product’s reported balance considered separately for withdrawal.
+
+**Unknown access**
+
+An access portion whose withdrawal timing or conditions have not been established. The portion can still have a known reported balance.

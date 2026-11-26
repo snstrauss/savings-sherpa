@@ -39,7 +39,7 @@ const purposeDefinitions: readonly PurposeDefinition[] = [
     productTypes: ["study_fund"],
     singular: "קרן השתלמות",
     plural: "קרנות השתלמות",
-    context: "מועדי המשיכה חסרים בדוח.",
+    context: "מועדי המשיכה משתנים בין הקרנות.",
   },
   {
     id: "investment",
@@ -90,6 +90,10 @@ export function formatBalance(amount: number) {
   return currencyFormat.format(amount).replace(/[\u200e\u200f]/g, "");
 }
 
+export function formatReportDate(date: string) {
+  return dateFormat.format(new Date(`${date}T00:00:00Z`));
+}
+
 export function formatCount(count: number, singular: string, plural: string) {
   return count === 1 ? `1 ${singular}` : `${count} ${plural}`;
 }
@@ -98,7 +102,7 @@ export function formatShare(share: number) {
   return percentFormat.format(share);
 }
 
-export function summarizeBalances(products: readonly SavingsProduct[]): Balance {
+export function summarizeBalances(products: readonly Pick<SavingsProduct, "balanceIls">[]): Balance {
   let amount: number | null = null;
   let hasMissingBalance = false;
 
@@ -177,7 +181,7 @@ export function buildSavingsReport(products: readonly SavingsProduct[]) {
 
   return {
     asOf: reportAsOfDate,
-    dateLabel: dateFormat.format(new Date(`${reportAsOfDate}T00:00:00Z`)),
+    dateLabel: formatReportDate(reportAsOfDate),
     count: products.length,
     balance,
     groups,

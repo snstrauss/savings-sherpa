@@ -1,8 +1,8 @@
 # Savings Sherpa — dashboard prototype spec
 
-**Version 0.5 · 26 November 2026**
+**Version 0.6 · 26 November 2026**
 
-Build a desktop-first Hebrew dashboard that helps someone make sense of a savings report. The prototype groups the same report by purpose, product type, or managing provider. It should take a user from the reported total to an understandable breakdown and let them see the individual holdings behind a product type or provider subtotal. A separate sources screen lets the user see what they could add and try adding reports one at a time.
+Build a desktop-first Hebrew dashboard that helps someone make sense of a savings report. The prototype opens with savings access and also groups the same report by purpose, product type, or managing provider. It should take a user from the reported total to an understandable breakdown and let them see the individual holdings behind a product type or provider subtotal. A separate sources screen lets the user see what they could add and try adding reports one at a time.
 
 ## 1. Product intent
 
@@ -23,9 +23,9 @@ A successful prototype lets someone explain how much savings the report shows, o
 
 **Confirmed direction:** Hebrew and RTL throughout the interface. Keep the visual identity and hierarchy of the Hebrew Figma frames.
 
-**Prototype decisions for this build:** Default to `לפי ייעוד` and use `mixed-portfolio` on initial load. The switch and reduced-width layout extend the desktop Figma concepts. Retain the `Savings Sherpa` wordmark as drawn. “sharpa” is the project name used in discussion, so branding can be revisited independently of this build.
+**Prototype decisions for this build:** Default to `לפי זמינות למשיכה` and use `mixed-portfolio` on initial load. The switch and reduced-width layout extend the desktop Figma concepts. Retain the `Savings Sherpa` wordmark as drawn. “sharpa” is the project name used in discussion, so branding can be revisited independently of this build.
 
-Use the existing React and TypeScript frontend. Keep data selection and aggregation separate from the view components. The prototype includes the overview, a product-type detail view, and a separate data-sources view. Use the existing fixture for holdings. Simulate adding a source with a local status change. File uploads, report previews, parsing, account connections, withdrawal eligibility rules, and cash-flow or retirement modeling are future iterations.
+Use the existing React and TypeScript frontend. Keep data selection and aggregation separate from the view components. The prototype includes the overview, a product-type detail view, and a separate data-sources view. Use the existing fixture for holdings. Simulate adding a source with a local status change. File uploads, report previews, parsing, account connections, real-world withdrawal eligibility rules, and cash-flow or retirement modeling are future iterations.
 
 ## 3. Dashboard experience
 
@@ -36,9 +36,15 @@ Add two primary destinations to the shared shell, `תמונת מצב` and `מק�
 ### Shared shell
 
 1. White header with the green mark and wordmark on the right. Show `נתוני דוגמה` and the report as-of date on the left in the form `נכון ל־{תאריך}`.
-2. Right-aligned page title and subtitle for the selected view. Place the existing native radio control below the intro and above the summary banner. Label it `אופן תצוגה` with the visible options `לפי ייעוד`, `לפי סוג מוצר`, and `לפי גוף מנהל`. Use native links for destinations and native buttons for actions.
+2. Right-aligned page title and subtitle for the selected view. Place the existing native radio control below the intro and above the summary banner. Label it `אופן תצוגה` with the visible options `לפי זמינות למשיכה`, `לפי ייעוד`, `לפי סוג מוצר`, and `לפי גוף מנהל`. Use native links for destinations and native buttons for actions.
 3. Shared dark-green summary banner with `סך החיסכון לפי הדוח` and the prominent amount on the right. Put the product count and a short list of the product families present in the scenario on the left. The full sample reads `12 מוצרים בדוח` and `קרנות פנסיה, קרנות השתלמות וקופות גמל להשקעה`. Use singular copy for one product.
 4. Switching views updates the intro, breakdown and note. It keeps the report date, total, product count and fixture scenario the same. The Figma comparison heading, A/B captions and component showcase are design-board annotations.
+
+### Starting view · לפי זמינות למשיכה
+
+Ask `כמה מהחיסכון שלי זמין למשיכה?` and lead with the confirmed amount before tax or fees as of the report date. Show the full reported savings total separately. Group the reported amounts by availability now, a known future date, an unresolved condition, or unknown access. Show the shares of the known total in a segmented bar. Expand groups in place to see product types, providers, amounts, and any known dates and conditions.
+
+Use the local feature spec for the classification rules and fixture examples.
 
 ### A · לפי ייעוד
 
@@ -49,10 +55,10 @@ Add two primary destinations to the shared shell, `תמונת מצב` and `מק�
 | Order | Card | Group membership | Full sample | Context |
 | --- | --- | --- | --- | --- |
 | 1 | חיסכון לפנסיה | `comprehensive_pension`, `general_pension` | ₪885,010 · 5 קרנות פנסיה | כסף שנצבר בקרנות הפנסיה. |
-| 2 | קרנות השתלמות | `study_fund` | ₪312,060 · 5 קרנות השתלמות | מועדי המשיכה חסרים בדוח. |
+| 2 | קרנות השתלמות | `study_fund` | ₪312,060 · 5 קרנות השתלמות | מועדי המשיכה משתנים בין הקרנות. |
 | 3 | חיסכון להשקעה | `investment_provident_fund` | ₪91,970 · 2 קופות גמל להשקעה | תנאי המשיכה חסרים בדוח. |
 
-End with the pale-green note `לכמה כסף יש לי גישה עכשיו?` followed by `כדי לדעת כמה כסף זמין למשיכה, צריך לבדוק את מועדי המשיכה והתנאים.` Treat it as explanatory copy. The fixture has no withdrawal eligibility fields, so the amount available now is unknown.
+End with the pale-green note `לכמה כסף יש לי גישה עכשיו?` followed by `כדי לדעת כמה כסף זמין למשיכה, צריך לבדוק את מועדי המשיכה והתנאים.` Treat it as explanatory copy. See the savings-access view for the information supplied by the mock report.
 
 ### B · לפי סוג מוצר
 

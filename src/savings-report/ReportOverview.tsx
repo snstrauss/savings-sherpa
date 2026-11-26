@@ -4,6 +4,7 @@ import { ReportViewSwitch } from "./ReportViewSwitch";
 import { ProductTypeView } from "./by-product-type/ProductTypeView";
 import { PurposeView } from "./by-purpose/PurposeView";
 import { ProviderView } from "./by-provider/ProviderView";
+import { AccessView } from "./by-access/AccessView";
 import type { SavingsReport } from "./savingsReport";
 
 type ReportOverviewProps = {
@@ -23,7 +24,7 @@ export function ReportOverview({
     <>
       <OverviewIntro view={view} count={report.count} />
       <ReportViewSwitch view={view} onChange={onViewChange} />
-      <ReportSummary report={report} />
+      {view !== "access" && <ReportSummary report={report} />}
       <OverviewBreakdown report={report} view={view} />
     </>
   );
@@ -31,6 +32,8 @@ export function ReportOverview({
 
 function OverviewBreakdown({ report, view }: Pick<ReportOverviewProps, "report" | "view">) {
   switch (view) {
+    case "access":
+      return <AccessView report={report} />;
     case "purpose":
       return <PurposeView groups={report.groups} />;
     case "provider":
@@ -48,6 +51,10 @@ function OverviewBreakdown({ report, view }: Pick<ReportOverviewProps, "report" 
 }
 
 const overviewCopy = {
+  access: {
+    title: "כמה מהחיסכון שלי זמין למשיכה?",
+    subtitle: "מה זמין במועד הדוח, ומה תלוי בתאריך או בתנאי משיכה?",
+  },
   purpose: {
     title: "למה הכסף שלי מיועד?",
     subtitle: "תמונת מצב של החיסכון לפנסיה, קרנות ההשתלמות וההשקעות.",

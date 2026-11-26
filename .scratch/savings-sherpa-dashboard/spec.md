@@ -8,7 +8,7 @@ A savings report lists products and balances, but its formal names and individua
 
 ## Solution
 
-Build a desktop-first Hebrew RTL dashboard that displays one synthetic savings report at a time. Show the report date, reported savings total and product count, then let users switch between breakdowns by purpose, product type, and managing provider. Explain when the total is partial and what information the user still needs to determine how much they can withdraw. Let readers open the holdings behind each product type or provider and use a separate catalog to try adding sample sources independently.
+Build a desktop-first Hebrew RTL dashboard that displays one synthetic savings report at a time. Show the report date, reported savings total and product count, then let users start with savings access and switch to breakdowns by purpose, product type, and managing provider. Explain when the total is partial and what information the user still needs to determine how much they can withdraw. Let readers open the holdings behind each product type or provider and use a separate catalog to try adding sample sources independently.
 
 ## User Stories
 
@@ -18,8 +18,8 @@ Build a desktop-first Hebrew RTL dashboard that displays one synthetic savings r
 4. As a report reader, I want to see the date the balances refer to, so that I know when the snapshot was taken.
 5. As a report reader, I want the total in whole shekels, so that I can understand the scale of savings at a glance.
 6. As a report reader, I want a product count and a list of the product families present, so that I can see what the report covers.
-7. As someone opening the dashboard for the first time, I want to start with the purpose view, so that I can orient myself before reading the formal classifications.
-8. As a report reader, I want to switch between purpose, product type, and provider without changing the underlying report, so that I can compare different breakdowns of the same savings.
+7. As someone opening the dashboard for the first time, I want to start with savings access, so that I can see how much was available for withdrawal on the report date.
+8. As a report reader, I want to switch between access, purpose, product type, and provider without changing the underlying report, so that I can compare different breakdowns of the same savings.
 9. As a report reader, I want the date, total and count to match across views, so that I can compare the breakdowns against the same baseline.
 10. As someone unfamiliar with product terminology, I want savings grouped by their usual purpose, so that I can tell where most of my reported savings sit.
 11. As a report reader, I want each purpose group to show its total, count and context, so that I can explain what the group represents.
@@ -58,7 +58,7 @@ Build a desktop-first Hebrew RTL dashboard that displays one synthetic savings r
 - The provider view groups products by provider ID, shows each provider’s count, subtotal and share of known balances, and expands one card at a time to show individual product types and balances. Sort cards and products by known balance descending with missing balances last. Use a full-width first card and two columns below it, stacking at narrow widths. Keep scenario and view when returning from Data Sources.
 
 - Extend the existing React and TypeScript frontend. Import the local synthetic JSON fixture and keep scenario selection and aggregation separate from the view components. Use the fixture for products, formal labels, locale, currency and the report date.
-- Render one scenario at a time. `?scenario=<id>` opens `mixed-portfolio`, `partial-import`, `one-large-product` or `empty-portfolio`. An absent or unrecognized ID opens `mixed-portfolio`. The default view is `לפי ייעוד`.
+- Render one scenario at a time. `?scenario=<id>` opens `mixed-portfolio`, `partial-import`, `one-large-product` or `empty-portfolio`. An absent or unrecognized ID opens `mixed-portfolio`. The default view is `לפי זמינות למשיכה`. Use `?view=access` or `?view=purpose` to open either view directly.
 - Set the page language to Hebrew and direction to RTL. Use `he-IL` and `ILS` from the fixture. Handle the report date as date-only. Keep the currency symbol with the whole-shekel value and isolate mixed-direction values.
 - Use a shared header with the green mark and `Savings Sherpa` wordmark on the right and `נתוני דוגמה` and the report as-of date on the left. The fixture date reads `נכון ל־31 באוקטובר 2026`.
 - Add `תמונת מצב` and `מקורות מידע` to the shared shell. Use native links for destinations, buttons for actions and the existing native radio control for the overview switch.
@@ -77,12 +77,20 @@ Build a desktop-first Hebrew RTL dashboard that displays one synthetic savings r
 - The sources catalog shows what each source contributes. For `תוצאות החיפוש בהר הכסף` and `פירוט חיובי כרטיס אשראי`, show `טרם נוסף` initially. The native `הוספת דוח` button changes that sample source's status to `הדוח נוסף` on the catalog. Keep one item per source and preserve both statuses during in-app navigation. Show `דוח תנועות בחשבון הבנק` with `בהמשך`. The overview works before any source is added.
 - Follow the two 1,380 px Figma frames for the visual hierarchy, typography, color, spacing and proportions. The desktop purpose view uses equal columns. At narrower widths, reflow the cards and stack the distribution card above the product-type list. On mobile, stack the summary with the amount first. Use logical CSS properties, semantic headings and lists, and a text legend that fully describes the chart so the decorative bar can be hidden from assistive technology.
 
+### Savings access
+
+- Lead with the available amount before tax or fees on the report date. Keep the reported savings total separate. Show a confirmed positive amount with an uncertainty note when some data is missing. Show `לא ידוע` when missing information could affect the result and there is no confirmed positive amount. Otherwise show the confirmed zero.
+- Use explicit mock withdrawal portions. An entry with no amount covers the whole product. For a split product, allocate the unclassified remainder to unknown access. An unconditional release date on or before the report date counts as available. An unresolved condition takes precedence over a date. Keep missing balances separate from unknown access.
+- Show populated groups in order: available, known future date, condition, unknown. Size the bar using the known report total when it is positive. Expand one group at a time to see product types, providers, amounts, dates and conditions. Sort dated entries by earliest release. Explain what information to look for by the unknown group.
+
 ## Testing Decisions
+
+- For savings access, split the ₪152,740 study fund into ₪30,000 available, ₪70,000 dated, and ₪52,740 unknown. The ₪746,280 pension is condition-based. The groups must reconcile to ₪1,289,040. Check a release date equal to the report date, a date with a missing balance, a confirmed zero, unknown access, and the empty state. Check direct links, inline expansion, and Data Sources navigation.
 
 - Open `?view=provider` and check that the report total and provider subtotals reconcile. Expand a provider with repeated product types and verify each product gets its own row. Check exclusive expansion, zero and missing balances, the single-provider and empty scenarios, and the narrow layout.
 
 - Use the rendered app as the single test seam. Continue the existing Chrome DevTools checks through scenario URLs, links, radio options and buttons. Verify what the reader sees and what happens on navigation.
-- For the default scenario and an unrecognized preview ID, verify the default purpose view and the same 12 products and ₪1,289,040 in both views. Expect three purpose groups with ₪885,010, ₪312,060 and ₪91,970 in order. Expect four types with ₪746,474, ₪138,536, ₪312,060 and ₪91,970 and legend values 58%, 11%, 24% and 7% in order. Verify that switching changes the intro, breakdown and note while preserving the selected scenario, date, total and count.
+- For the default scenario and an unrecognized preview ID, verify the default savings-access view and the same 12 products and ₪1,289,040 across views. Expect three purpose groups with ₪885,010, ₪312,060 and ₪91,970 in order. Expect four types with ₪746,474, ₪138,536, ₪312,060 and ₪91,970 and legend values 58%, 11%, 24% and 7% in order. Verify that switching changes the intro, breakdown and note while preserving the selected scenario, date, total and count.
 - For `partial-import`, verify three products and a partial total of ₪112,840. The study-fund group and type each show a partial ₪0. Verify the product-type note, the chart qualification and the 100% pension and 0% study-fund legend values.
 - For `one-large-product`, verify ₪2,148,720, one pension card, one product-type row, a single 100% segment and natural singular Hebrew. For `empty-portfolio`, verify the header and the empty message along with the absence of a savings amount, a breakdown and a view switch.
 - Exercise additional report inputs through the dashboard. When all balances are missing, verify the missing amount and the all-missing note. When all balances are reported zeros, verify ₪0. Both states show the message in place of the bar and legend. With a positive total and an entirely missing product type, verify that the type appears in the legend with the missing-balance wording and has no segment.
@@ -95,7 +103,7 @@ Build a desktop-first Hebrew RTL dashboard that displays one synthetic savings r
 
 - Report previews, file uploads, report parsing, live account or source connections, and adding a bank report.
 - Editing individual holdings and assigning savings to personal goals.
-- Withdrawal eligibility or available-to-withdraw calculations, cash-flow modeling and retirement projections.
+- Real-world withdrawal eligibility or net payout calculations, cash-flow modeling and retirement projections.
 - Branding changes.
 
 ## Further Notes

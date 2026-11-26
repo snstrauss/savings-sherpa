@@ -3,6 +3,7 @@ import { useId } from "react";
 import type { ReportView } from "../reportNavigation";
 
 const viewOptions: ReadonlyArray<{ value: ReportView; label: string }> = [
+  { value: "access", label: "לפי זמינות למשיכה" },
   { value: "purpose", label: "לפי ייעוד" },
   { value: "product-type", label: "לפי סוג מוצר" },
   { value: "provider", label: "לפי גוף מנהל" },

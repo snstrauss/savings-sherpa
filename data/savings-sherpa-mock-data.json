@@ -39,6 +39,7 @@
       "products": [
         {
           "id": "demo-mixed-01",
+          "withdrawal": [{"releaseDate": "2026-10-31", "condition": "תחילת קבלת קצבה בהתאם לתנאי המוצר"}],
           "productType": "comprehensive_pension",
           "providerId": "provider-demo-01",
           "reportedReference": "DEMO-0042",
@@ -109,6 +110,7 @@
         },
         {
           "id": "demo-mixed-06",
+          "withdrawal": [{"amountIls": 30000}, {"amountIls": 70000, "releaseDate": "2028-01-01"}],
           "productType": "study_fund",
           "providerId": "provider-demo-04",
           "reportedReference": "DEMO-0116",
@@ -228,6 +230,7 @@
         },
         {
           "id": "demo-partial-02",
+          "withdrawal": [{"releaseDate": "2028-01-01"}],
           "productType": "study_fund",
           "providerId": "provider-demo-04",
           "reportedReference": "DEMO-0302",
@@ -242,6 +245,7 @@
         },
         {
           "id": "demo-partial-03",
+          "withdrawal": [{"releaseDate": "2026-10-31"}],
           "productType": "study_fund",
           "providerId": "provider-demo-03",
           "reportedReference": "DEMO-0303",
@@ -263,6 +267,7 @@
       "products": [
         {
           "id": "demo-single-01",
+          "withdrawal": [{"condition": "תחילת קבלת קצבה בהתאם לתנאי המוצר"}],
           "productType": "comprehensive_pension",
           "providerId": "provider-demo-04",
           "reportedReference": "DEMO-0401",
