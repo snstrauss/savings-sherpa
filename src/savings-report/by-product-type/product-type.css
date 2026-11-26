@@ -5,7 +5,7 @@
   gap: 20px;
 }
 
-.distribution, .product-row {
+.distribution, .product-disclosure {
   border: 1px solid var(--border-subtle);
   background: var(--surface-card);
 }
@@ -69,14 +69,66 @@
 .product-row {
   min-block-size: 100px;
   padding: 13px 22px;
-  border-radius: 12px;
+  cursor: pointer;
+  list-style: none;
 }
 
+.product-disclosure { border-radius: 12px; }
+.product-disclosure:hover { border-color: var(--surface-brand); }
+.product-row::-webkit-details-marker { display: none; }
+
 .product-name { display: grid; gap: 3px; }
-.product-name h2 { font-size: 19px; }
-.product-name p { font-size: 15px; color: var(--text-secondary); }
+.product-title { font-size: 19px; font-weight: 700; }
+.product-count { font-size: 15px; color: var(--text-secondary); }
+
+.product-row-end {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .product-row .balance-value { text-align: end; }
+.product-row .balance-amount, .product-row .partial-balance { display: block; }
 .product-row .balance-amount { font-family: inherit; font-size: 22px; font-weight: 700; }
+
+.product-disclosure-mark {
+  inline-size: 1em;
+  flex: none;
+  color: var(--text-secondary);
+  font-size: 20px;
+  text-align: center;
+}
+
+.product-disclosure-mark::before { content: "+"; }
+.product-disclosure[open] .product-disclosure-mark::before { content: "−"; }
+
+.holdings-preview {
+  display: grid;
+  gap: 10px;
+  padding: 0 22px 14px;
+}
+
+.holdings-preview-list { list-style: none; }
+
+.holdings-preview-list > li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-block: 10px;
+  border-block-start: 1px solid var(--border-subtle);
+  font-size: 15px;
+}
+
+.holdings-preview-list .balance-amount { font-family: inherit; }
+.holdings-preview-list .missing-balance { font: inherit; }
+
+.holdings-preview > a {
+  justify-self: start;
+  color: var(--text-secondary);
+  font-size: 14px;
+  text-underline-offset: 3px;
+}
 
 @media (max-width: 850px) {
   .product-breakdown { grid-template-columns: minmax(0, 1fr); }
@@ -85,5 +137,6 @@
 @media (max-width: 600px) {
   .distribution { padding: 18px 20px; }
   .product-row { min-block-size: 80px; padding: 12px 14px; }
-  .product-name h2, .product-row .balance-amount { font-size: 17px; }
+  .product-title, .product-row .balance-amount { font-size: 17px; }
+  .holdings-preview { padding-inline: 14px; }
 }

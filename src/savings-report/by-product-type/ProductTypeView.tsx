@@ -2,21 +2,25 @@ import { ReportedBalance } from "../ReportedBalance";
 import { ReportNote } from "../ReportNote";
 import { formatCount, type Balance, type ProductTypeSummary } from "../savingsReport";
 import { SavingsDistribution } from "./SavingsDistribution";
+import { HoldingsPreview } from "./HoldingsPreview";
 import "./product-type.css";
 
 type ProductTypeViewProps = {
   productTypes: ProductTypeSummary[];
   balance: Balance;
   count: number;
+  scenarioId: string;
 };
 
-export function ProductTypeView({ productTypes, balance, count }: ProductTypeViewProps) {
+export function ProductTypeView({ productTypes, balance, count, scenarioId }: ProductTypeViewProps) {
   return (
     <>
       <div className="product-breakdown">
         <SavingsDistribution balance={balance} types={productTypes} />
         <ul className="product-list" role="list" aria-label="יתרות לפי סוג מוצר">
-          {productTypes.map((type) => <ProductTypeRow key={type.id} type={type} />)}
+          {productTypes.map((type) => (
+            <ProductTypeRow key={type.id} type={type} scenarioId={scenarioId} />
+          ))}
         </ul>
       </div>
       <ReportNote title="מה כלול בסכום?">{getCoverageNote(balance, count)}</ReportNote>
@@ -24,14 +28,22 @@ export function ProductTypeView({ productTypes, balance, count }: ProductTypeVie
   );
 }
 
-function ProductTypeRow({ type }: { type: ProductTypeSummary }) {
+function ProductTypeRow({ type, scenarioId }: { type: ProductTypeSummary; scenarioId: string }) {
   return (
-    <li className="product-row">
-      <div className="product-name">
-        <h2>{type.title}</h2>
-        <p>{formatCount(type.count, type.singular, type.plural)}</p>
-      </div>
-      <ReportedBalance balance={type.balance} />
+    <li>
+      <details className="product-disclosure" name="product-type-holdings">
+        <summary className="product-row">
+          <span className="product-name">
+            <span className="product-title">{type.title}</span>
+            <span className="product-count">{formatCount(type.count, type.singular, type.plural)}</span>
+          </span>
+          <span className="product-row-end">
+            <ReportedBalance balance={type.balance} inline />
+            <span className="product-disclosure-mark" aria-hidden="true" />
+          </span>
+        </summary>
+        <HoldingsPreview scenarioId={scenarioId} type={type.id} />
+      </details>
     </li>
   );
 }

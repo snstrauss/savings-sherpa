@@ -30,6 +30,7 @@ export function ReportOverview({
           productTypes={report.productTypes}
           balance={report.balance}
           count={report.count}
+          scenarioId={report.scenarioId}
         />
       )}
     </>

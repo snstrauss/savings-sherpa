@@ -2,17 +2,20 @@ import { formatBalance, type Balance } from "./savingsReport";
 
 export const missingBalanceLabel = "אין יתרה מדווחת";
 
-export function ReportedBalance({ balance }: { balance: Balance }) {
+export function ReportedBalance({ balance, inline = false }: { balance: Balance; inline?: boolean }) {
+  const Container = inline ? "span" : "div";
+  const Line = inline ? "span" : "p";
+
   if (balance.amount === null) {
-    return <p className="missing-balance">{missingBalanceLabel}</p>;
+    return <Line className="missing-balance">{missingBalanceLabel}</Line>;
   }
 
   return (
-    <div className="balance-value">
-      <p className="balance-amount">
+    <Container className="balance-value">
+      <Line className="balance-amount">
         <bdi dir="ltr">{formatBalance(balance.amount)}</bdi>
-      </p>
-      {balance.hasMissingBalance && <p className="partial-balance">סכום חלקי</p>}
-    </div>
+      </Line>
+      {balance.hasMissingBalance && <Line className="partial-balance">סכום חלקי</Line>}
+    </Container>
   );
 }
