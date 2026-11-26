@@ -1,0 +1,27 @@
+{
+  "name": "savings-sherpa",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "@fontsource/dm-sans": "^5",
+    "@fontsource/frank-ruhl-libre": "^5",
+    "@fontsource/heebo": "^5",
+    "@fontsource/ibm-plex-mono": "^5",
+    "@fontsource/instrument-serif": "^5",
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "~5.9",
+    "vite": "^7"
+  }
+}

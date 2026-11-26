@@ -1,0 +1,342 @@
+:root {
+  font-family: Heebo, sans-serif;
+  color: #152c26;
+  background: #f8f7f2;
+  --page-width: 1380px;
+  --page-gutter: clamp(16px, 4.638vi, 64px);
+  --surface-card: #fff;
+  --border-subtle: #d9e0d8;
+  --text-secondary: #4c6259;
+  --surface-brand: #15392f;
+  --text-on-brand: #f8f8f0;
+  --text-muted-on-brand: #c3d9cc;
+  --surface-note: #e8efe5;
+  --display-font: "Frank Ruhl Libre", Georgia, serif;
+  --amount-font: "Instrument Serif", Heebo, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; }
+body { line-height: 1.45; }
+
+.site-header { background: var(--surface-card); }
+
+.site-header-inner,
+.page-content {
+  max-inline-size: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.site-header-inner {
+  min-block-size: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 20px;
+}
+
+.wordmark, .report-meta {
+  display: flex;
+  align-items: center;
+}
+
+.wordmark {
+  gap: 12px;
+  font: 700 22px/1.2 "DM Sans", sans-serif;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  flex: none;
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 50%;
+  background: var(--surface-brand);
+}
+
+.report-meta {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  gap: 17px;
+}
+
+.report-meta time {
+  border-inline-start: 1px solid var(--border-subtle);
+  padding-inline-start: 17px;
+  font-size: 15px;
+}
+
+.page-content {
+  display: grid;
+  gap: 28px;
+  padding-block: 43px 40px;
+}
+
+.dashboard-intro {
+  display: grid;
+  gap: 6px;
+}
+
+.dashboard-intro h1, .purpose-breakdown > h2 {
+  font-family: var(--display-font);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.dashboard-intro h1 { font-size: clamp(36px, 4.35vi, 60px); }
+.dashboard-intro p { font-size: clamp(17px, 2vi, 22px); }
+
+.dashboard-intro p, .purpose-card > p, .report-note p {
+  color: var(--text-secondary);
+}
+
+.view-switch {
+  display: flex;
+  justify-self: start;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--surface-card);
+}
+
+.view-switch label {
+  position: relative;
+  cursor: pointer;
+}
+
+.view-switch input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+}
+
+.view-switch span {
+  display: grid;
+  place-items: center;
+  min-block-size: 44px;
+  padding-inline: 14px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.view-switch label:hover span { background: var(--surface-note); }
+.view-switch input:checked + span { background: var(--surface-brand); color: var(--text-on-brand); }
+.view-switch input:focus-visible + span { outline: 2px solid var(--surface-brand); outline-offset: 2px; }
+
+.report-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  padding: 22px 32px 23px;
+  border-radius: 20px;
+  background: var(--surface-brand);
+  color: var(--text-on-brand);
+}
+
+.summary-total, .summary-coverage {
+  min-inline-size: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.summary-total h2 {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-muted-on-brand);
+}
+
+.summary-coverage { gap: 8px; }
+.summary-coverage > :first-child { font-size: 23px; font-weight: 700; }
+.summary-coverage > :last-child { font-size: 17px; color: var(--text-muted-on-brand); }
+
+.balance-amount {
+  font-family: var(--amount-font);
+  line-height: 1.15;
+  font-variant-numeric: lining-nums;
+}
+
+.balance-amount bdi { white-space: nowrap; }
+.summary-total .balance-amount { font-size: clamp(44px, 5.51vi, 76px); }
+
+.partial-balance, .summary-caveat {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.partial-balance { color: var(--text-secondary); }
+.summary-total :is(.partial-balance, .summary-caveat) { color: var(--text-muted-on-brand); }
+.missing-balance { font-size: 18px; font-weight: 700; }
+
+.empty-report {
+  display: grid;
+  gap: 6px;
+  padding: 32px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  background: var(--surface-card);
+}
+
+.empty-report h1 {
+  font: 400 clamp(32px, 4vi, 48px)/1.2 var(--display-font);
+}
+
+.empty-report p { color: var(--text-secondary); }
+
+.purpose-breakdown {
+  display: grid;
+  gap: 12px;
+}
+
+.purpose-breakdown > h2 { font-size: clamp(30px, 3vi, 38px); }
+
+.purpose-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  list-style: none;
+}
+
+.purpose-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px 25px 25px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  background: var(--surface-card);
+  font-size: 17px;
+}
+
+.purpose-card h3 { font-size: 22px; }
+.purpose-card .balance-amount { color: inherit; font-size: clamp(36px, 4vi, 48px); }
+.purpose-card .purpose-count { font-size: 16px; font-weight: 500; }
+
+.product-breakdown {
+  display: grid;
+  grid-template-columns: minmax(0, 420fr) minmax(0, 812fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.distribution, .product-row {
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-card);
+}
+
+.distribution {
+  display: grid;
+  gap: 17px;
+  padding: 22px 29px 24px;
+  border-radius: 18px;
+}
+
+.distribution h2 { font-size: 24px; }
+.distribution p { font-size: 16px; color: var(--text-secondary); }
+
+.share-bar {
+  display: flex;
+  block-size: 13px;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+[data-product-type="comprehensive_pension"] { --category-color: #23594b; }
+[data-product-type="general_pension"] { --category-color: #61927f; }
+[data-product-type="study_fund"] { --category-color: #c6a369; }
+[data-product-type="investment_provident_fund"] { --category-color: #8c9db2; }
+
+.share-bar > span, .legend-dot { background: var(--category-color); }
+
+.share-legend, .product-list {
+  display: grid;
+  list-style: none;
+}
+
+.share-legend { gap: 10px; }
+.product-list { gap: 8px; }
+
+.share-legend li, .product-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.legend-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 500;
+}
+
+.legend-dot {
+  flex: none;
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 50%;
+}
+
+.legend-share, .legend-missing { color: var(--text-secondary); font-size: 14px; }
+.legend-share { font-family: "IBM Plex Mono", monospace; font-weight: 500; }
+
+.product-row {
+  min-block-size: 100px;
+  padding: 13px 22px;
+  border-radius: 12px;
+}
+
+.product-name { display: grid; gap: 3px; }
+.product-name h2 { font-size: 19px; }
+.product-name p { font-size: 15px; color: var(--text-secondary); }
+.product-row .balance-value { text-align: end; }
+.product-row .balance-amount { font-family: inherit; font-size: 22px; font-weight: 700; }
+
+.report-note {
+  display: grid;
+  gap: 5px;
+  padding: 18px 25px 19px;
+  border-radius: 14px;
+  background: var(--surface-note);
+  font-size: 17px;
+}
+
+.report-note h2 { font-size: 19px; }
+
+@media (max-width: 850px) {
+  .purpose-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .product-breakdown { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .site-header-inner {
+    min-block-size: 76px;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    padding-block: 16px;
+  }
+
+  .wordmark { font-size: 19px; }
+  .report-meta { gap: 9px; }
+  .report-meta, .report-meta time { font-size: 13px; }
+  .report-meta time { padding-inline-start: 9px; }
+  .page-content { gap: 20px; padding-block: 28px; }
+  .report-summary { flex-direction: column; align-items: flex-start; padding: 20px; }
+  .summary-coverage { gap: 4px; }
+  .summary-coverage > :first-child { font-size: 19px; }
+  .purpose-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .purpose-card, .distribution, .report-note { padding: 18px 20px; }
+  .product-row { min-block-size: 80px; padding: 12px 14px; }
+  .product-name h2, .product-row .balance-amount { font-size: 17px; }
+}
