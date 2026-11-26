@@ -1,0 +1,72 @@
+import type { ReportView } from "../reportNavigation";
+import { ReportSummary } from "./ReportSummary";
+import { ReportViewSwitch } from "./ReportViewSwitch";
+import { ProductTypeView } from "./by-product-type/ProductTypeView";
+import { PurposeView } from "./by-purpose/PurposeView";
+import type { SavingsReport } from "./savingsReport";
+
+type ReportOverviewProps = {
+  report: SavingsReport;
+  view: ReportView;
+  onViewChange: (view: ReportView) => void;
+};
+
+export function ReportOverview({
+  report,
+  view,
+  onViewChange,
+}: ReportOverviewProps) {
+  if (report.count === 0) return <EmptyReport />;
+
+  return (
+    <>
+      <OverviewIntro view={view} count={report.count} />
+      <ReportViewSwitch view={view} onChange={onViewChange} />
+      <ReportSummary report={report} />
+      {view === "purpose" ? (
+        <PurposeView groups={report.groups} />
+      ) : (
+        <ProductTypeView
+          productTypes={report.productTypes}
+          balance={report.balance}
+          count={report.count}
+        />
+      )}
+    </>
+  );
+}
+
+const overviewCopy = {
+  purpose: {
+    title: "למה הכסף שלי מיועד?",
+    subtitle: "תמונת מצב של החיסכון לפנסיה, קרנות ההשתלמות וההשקעות.",
+  },
+  "product-type": {
+    title: "אילו מוצרים פיננסיים יש לי?",
+    subtitle: "כמה כסף יש בכל סוג של מוצר שמופיע בדוח?",
+  },
+};
+
+function OverviewIntro({ view, count }: { view: ReportView; count: number }) {
+  const { title, subtitle } = overviewCopy[view];
+  const description =
+    view === "purpose" && count === 1
+      ? "תמונת מצב של החיסכון שמופיע בדוח."
+      : subtitle;
+
+  return (
+    <div className="dashboard-intro">
+      <h1>{title}</h1>
+      <p>{description}</p>
+    </div>
+  );
+}
+
+function EmptyReport() {
+  return (
+    <div className="empty-report">
+      <h1>אין מוצרים להצגה</h1>
+      <p>בדוח הזה אין מוצרים שאפשר להציג.</p>
+    </div>
+  );
+}

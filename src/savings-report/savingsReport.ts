@@ -155,8 +155,12 @@ const defaultScenario = fixture.scenarios.find(({ id }) => id === "mixed-portfol
 
 export function getSavingsReport(search: string) {
   const scenarioId = new URLSearchParams(search).get("scenario");
-  const scenario = fixture.scenarios.find(({ id }) => id === scenarioId) ?? defaultScenario;
-  return buildSavingsReport(scenario.products);
+  const scenario = getSavingsScenario(scenarioId);
+  return { ...buildSavingsReport(scenario.products), scenarioId: scenario.id };
+}
+
+export function getSavingsScenario(scenarioId: string | null) {
+  return fixture.scenarios.find(({ id }) => id === scenarioId) ?? defaultScenario;
 }
 
 export function buildSavingsReport(products: readonly SavingsProduct[]) {
@@ -176,4 +180,4 @@ export function buildSavingsReport(products: readonly SavingsProduct[]) {
   };
 }
 
-export type SavingsReport = ReturnType<typeof buildSavingsReport>;
+export type SavingsReport = ReturnType<typeof getSavingsReport>;

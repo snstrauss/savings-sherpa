@@ -1,6 +1,6 @@
 import { useId } from "react";
 
-export type ReportView = "purpose" | "product-type";
+import type { ReportView } from "../reportNavigation";
 
 const viewOptions: ReadonlyArray<{ value: ReportView; label: string }> = [
   { value: "purpose", label: "לפי ייעוד" },
