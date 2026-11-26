@@ -1,0 +1,287 @@
+{
+  "fixtureVersion": 1,
+  "synthetic": true,
+  "locale": "he-IL",
+  "currency": "ILS",
+  "reportAsOfDate": "2026-10-31",
+  "fieldConventions": {
+    "money": "Fields ending in Ils are in whole shekels.",
+    "fees": "Fields ending in Pct are in percentage points. 1.25 means 1.25%.",
+    "missingValues": "null represents a blank or unknown value. 0 represents a reported zero.",
+    "identity": "Use id as the row key. reportedReference is display data and may repeat across products and providers.",
+    "employer": "employerDisplayNameHe preserves the kind of display text shown in the employer column, which may be a category label.",
+    "pension": "projectedMonthlyPensionIls is a synthetic source-style value. It is independent of any platform projection model."
+  },
+  "labelsHe": {
+    "productTypes": {
+      "comprehensive_pension": "קרן פנסיה חדשה מקיפה",
+      "general_pension": "קרן פנסיה חדשה כללית",
+      "study_fund": "קרן השתלמות",
+      "investment_provident_fund": "קופת גמל להשקעה"
+    },
+    "statuses": {
+      "active": "פעיל",
+      "inactive": "לא פעיל",
+      "temporary_risk": "ריסק זמני"
+    },
+    "providersById": {
+      "provider-demo-01": "אופק דמו פנסיה וגמל",
+      "provider-demo-02": "אלומה דמו חיסכון",
+      "provider-demo-03": "פסגה דמו פנסיה / מסלולים",
+      "provider-demo-04": "נתיב דמו קרנות פנסיה, השתלמות וקופות גמל"
+    }
+  },
+  "scenarios": [
+    {
+      "id": "mixed-portfolio",
+      "nameHe": "תיק עם כמה מוצרים",
+      "descriptionHe": "תיק דוגמה עם 12 מוצרים, יתרות קטנות, מספרי אסמכתה חוזרים והפקדות חסרות.",
+      "products": [
+        {
+          "id": "demo-mixed-01",
+          "productType": "comprehensive_pension",
+          "providerId": "provider-demo-01",
+          "reportedReference": "DEMO-0042",
+          "balanceIls": 746280,
+          "depositFeePct": 1.25,
+          "balanceFeePct": 0.08,
+          "productSalaryIls": 25400,
+          "employerDisplayNameHe": "רכס דמו מערכות תוכנה בע״מ",
+          "status": "temporary_risk",
+          "lastDepositDate": "2026-08-12",
+          "projectedMonthlyPensionIls": 9740
+        },
+        {
+          "id": "demo-mixed-02",
+          "productType": "general_pension",
+          "providerId": "provider-demo-01",
+          "reportedReference": "DEMO-0042",
+          "balanceIls": 138520,
+          "depositFeePct": 1.25,
+          "balanceFeePct": 0.08,
+          "productSalaryIls": 9200,
+          "employerDisplayNameHe": "רכס דמו מערכות תוכנה בע״מ",
+          "status": "temporary_risk",
+          "lastDepositDate": "2026-08-12",
+          "projectedMonthlyPensionIls": 1630
+        },
+        {
+          "id": "demo-mixed-03",
+          "productType": "comprehensive_pension",
+          "providerId": "provider-demo-02",
+          "reportedReference": "DEMO-0042",
+          "balanceIls": 187,
+          "depositFeePct": 1.35,
+          "balanceFeePct": 0.13,
+          "productSalaryIls": 0,
+          "employerDisplayNameHe": "רכס דמו מערכות תוכנה בע״מ",
+          "status": "inactive",
+          "lastDepositDate": "2022-11-08",
+          "projectedMonthlyPensionIls": 3
+        },
+        {
+          "id": "demo-mixed-04",
+          "productType": "general_pension",
+          "providerId": "provider-demo-03",
+          "reportedReference": "DEMO-0091",
+          "balanceIls": 16,
+          "depositFeePct": 1.55,
+          "balanceFeePct": 0.12,
+          "productSalaryIls": 0,
+          "employerDisplayNameHe": "רכס דמו מערכות תוכנה בע״מ",
+          "status": "inactive",
+          "lastDepositDate": null,
+          "projectedMonthlyPensionIls": 0
+        },
+        {
+          "id": "demo-mixed-05",
+          "productType": "comprehensive_pension",
+          "providerId": "provider-demo-03",
+          "reportedReference": "DEMO-0092",
+          "balanceIls": 7,
+          "depositFeePct": 1.55,
+          "balanceFeePct": 0.12,
+          "productSalaryIls": 0,
+          "employerDisplayNameHe": "רכס דמו מערכות תוכנה בע״מ",
+          "status": "inactive",
+          "lastDepositDate": null,
+          "projectedMonthlyPensionIls": 0
+        },
+        {
+          "id": "demo-mixed-06",
+          "productType": "study_fund",
+          "providerId": "provider-demo-04",
+          "reportedReference": "DEMO-0116",
+          "balanceIls": 152740,
+          "depositFeePct": 0,
+          "balanceFeePct": 0.51,
+          "productSalaryIls": 0,
+          "employerDisplayNameHe": "רכס דמו מערכות תוכנה בע״מ",
+          "status": "active",
+          "lastDepositDate": "2026-08-12",
+          "projectedMonthlyPensionIls": 0
+        },
+        {
+          "id": "demo-mixed-07",
+          "productType": "study_fund",
+          "providerId": "provider-demo-04",
+          "reportedReference": "DEMO-0137",
+          "balanceIls": 68490,
+          "depositFeePct": 0,
+          "balanceFeePct": 0.51,
+          "productSalaryIls": 0,
+          "employerDisplayNameHe": "שכירים ללא הפקדות עם הסדר דמי ניהול",
+          "status": "inactive",
+          "lastDepositDate": null,
+          "projectedMonthlyPensionIls": 0
+        },
+        {
+          "id": "demo-mixed-08",
+          "productType": "study_fund",
+          "providerId": "provider-demo-03",
+          "reportedReference": "DEMO-7-234-00883-0",
+          "balanceIls": 43120,
+          "depositFeePct": 0,
+          "balanceFeePct": 0.64,
+          "productSalaryIls": 0,
+          "employerDisplayNameHe": "שכיר כללי",
+          "status": "active",
+          "lastDepositDate": null,
+          "projectedMonthlyPensionIls": 0
+        },
+        {
+          "id": "demo-mixed-09",
+          "productType": "study_fund",
+          "providerId": "provider-demo-03",
+          "reportedReference": "DEMO-7-234-00813-0",
+          "balanceIls": 27960,
+          "depositFeePct": 0,
+          "balanceFeePct": 0.64,
+          "productSalaryIls": 0,
+          "employerDisplayNameHe": "מרחב דמו פתרונות דיגיטליים בע״מ",
+          "status": "inactive",
+          "lastDepositDate": "2020-12-10",
+          "projectedMonthlyPensionIls": 0
+        },
+        {
+          "id": "demo-mixed-10",
+          "productType": "study_fund",
+          "providerId": "provider-demo-04",
+          "reportedReference": "DEMO-0148",
+          "balanceIls": 19750,
+          "depositFeePct": 0,
+          "balanceFeePct": 0.51,
+          "productSalaryIls": 0,
+          "employerDisplayNameHe": "שכירים ללא הפקדות עם הסדר דמי ניהול",
+          "status": "inactive",
+          "lastDepositDate": null,
+          "projectedMonthlyPensionIls": 0
+        },
+        {
+          "id": "demo-mixed-11",
+          "productType": "investment_provident_fund",
+          "providerId": "provider-demo-01",
+          "reportedReference": "DEMO-0215",
+          "balanceIls": 57360,
+          "depositFeePct": null,
+          "balanceFeePct": 0.62,
+          "productSalaryIls": 0,
+          "employerDisplayNameHe": "חשבון אישי",
+          "status": "inactive",
+          "lastDepositDate": null,
+          "projectedMonthlyPensionIls": 0
+        },
+        {
+          "id": "demo-mixed-12",
+          "productType": "investment_provident_fund",
+          "providerId": "provider-demo-01",
+          "reportedReference": "DEMO-0216",
+          "balanceIls": 34610,
+          "depositFeePct": null,
+          "balanceFeePct": 0.62,
+          "productSalaryIls": 0,
+          "employerDisplayNameHe": "חשבון אישי",
+          "status": "inactive",
+          "lastDepositDate": null,
+          "projectedMonthlyPensionIls": 0
+        }
+      ]
+    },
+    {
+      "id": "partial-import",
+      "nameHe": "דוח עם נתונים חסרים",
+      "descriptionHe": "נתונים שטרם התקבלו לצד ערכים שדווחו כאפס.",
+      "products": [
+        {
+          "id": "demo-partial-01",
+          "productType": "comprehensive_pension",
+          "providerId": "provider-demo-02",
+          "reportedReference": "DEMO-0301",
+          "balanceIls": 112840,
+          "depositFeePct": null,
+          "balanceFeePct": 0.18,
+          "productSalaryIls": null,
+          "employerDisplayNameHe": null,
+          "status": "active",
+          "lastDepositDate": null,
+          "projectedMonthlyPensionIls": null
+        },
+        {
+          "id": "demo-partial-02",
+          "productType": "study_fund",
+          "providerId": "provider-demo-04",
+          "reportedReference": "DEMO-0302",
+          "balanceIls": null,
+          "depositFeePct": 0,
+          "balanceFeePct": null,
+          "productSalaryIls": 0,
+          "employerDisplayNameHe": "מרחב דמו פתרונות דיגיטליים בע״מ",
+          "status": "inactive",
+          "lastDepositDate": "2024-02-29",
+          "projectedMonthlyPensionIls": 0
+        },
+        {
+          "id": "demo-partial-03",
+          "productType": "study_fund",
+          "providerId": "provider-demo-03",
+          "reportedReference": "DEMO-0303",
+          "balanceIls": 0,
+          "depositFeePct": 0,
+          "balanceFeePct": 0.59,
+          "productSalaryIls": 0,
+          "employerDisplayNameHe": "שכיר כללי",
+          "status": "inactive",
+          "lastDepositDate": null,
+          "projectedMonthlyPensionIls": 0
+        }
+      ]
+    },
+    {
+      "id": "one-large-product",
+      "nameHe": "מוצר יחיד עם יתרה גבוהה",
+      "descriptionHe": "מוצר פעיל יחיד עם יתרה בת שבע ספרות.",
+      "products": [
+        {
+          "id": "demo-single-01",
+          "productType": "comprehensive_pension",
+          "providerId": "provider-demo-04",
+          "reportedReference": "DEMO-0401",
+          "balanceIls": 2148720,
+          "depositFeePct": 1.05,
+          "balanceFeePct": 0.11,
+          "productSalaryIls": 27400,
+          "employerDisplayNameHe": "רכס דמו מערכות תוכנה בע״מ",
+          "status": "active",
+          "lastDepositDate": "2026-10-14",
+          "projectedMonthlyPensionIls": 13840
+        }
+      ]
+    },
+    {
+      "id": "empty-portfolio",
+      "nameHe": "אין מוצרים להצגה",
+      "descriptionHe": "תיק ללא מוצרים.",
+      "products": []
+    }
+  ]
+}
