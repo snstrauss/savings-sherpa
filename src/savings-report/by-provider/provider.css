@@ -1,0 +1,79 @@
+.provider-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+  list-style: none;
+}
+
+.provider-grid > :first-child { grid-column: 1 / -1; }
+
+.provider-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  background: var(--surface-note);
+}
+
+.provider-card-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 18px 20px;
+  border-radius: inherit;
+  cursor: pointer;
+  list-style: none;
+}
+
+.provider-card-summary::-webkit-details-marker { display: none; }
+.provider-card-identity, .provider-share { grid-column: 1; }
+.provider-card-identity { font-size: 19px; }
+.provider-card-identity > span { color: var(--text-secondary); }
+.provider-card-summary .balance-amount { font: 500 24px/1.25 Heebo, sans-serif; }
+.provider-card-summary .partial-balance { display: block; }
+
+.provider-card-mark {
+  grid-area: 1 / 2 / 3;
+  color: var(--text-secondary);
+  font-size: 22px;
+}
+
+.provider-card-mark::before { content: "+"; }
+.provider-card[open] .provider-card-mark::before { content: "−"; }
+
+.provider-share {
+  display: flex;
+  block-size: 6px;
+  margin-block-start: 4px;
+  border-radius: 999px;
+  background: var(--border-subtle);
+}
+
+.provider-share > span {
+  border-radius: inherit;
+  background: var(--surface-brand);
+}
+
+.provider-products {
+  padding: 0 20px 12px;
+  list-style: none;
+}
+
+.provider-products > li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding-block: 10px;
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.provider-products .balance-amount, .provider-products .missing-balance { font: inherit; }
+.provider-products .balance-amount { white-space: nowrap; }
+
+@media (max-width: 600px) {
+  .provider-grid { grid-template-columns: minmax(0, 1fr); }
+  .provider-card-summary { padding: 14px 16px; }
+  .provider-products { padding-inline: 16px; }
+}

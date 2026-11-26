@@ -8,7 +8,7 @@ A savings report lists products and balances, but its formal names and individua
 
 ## Solution
 
-Build a desktop-first Hebrew RTL dashboard that displays one synthetic savings report at a time. Show the report date, reported savings total and product count, then let users switch between a breakdown by purpose group and one by formal product type. Both views describe the same savings products and balances. Explain when the total is partial and what information the user still needs to determine how much they can withdraw. Let readers open the holdings behind each product type and use a separate catalog to try adding sample sources independently.
+Build a desktop-first Hebrew RTL dashboard that displays one synthetic savings report at a time. Show the report date, reported savings total and product count, then let users switch between breakdowns by purpose, product type, and managing provider. Explain when the total is partial and what information the user still needs to determine how much they can withdraw. Let readers open the holdings behind each product type or provider and use a separate catalog to try adding sample sources independently.
 
 ## User Stories
 
@@ -19,7 +19,7 @@ Build a desktop-first Hebrew RTL dashboard that displays one synthetic savings r
 5. As a report reader, I want the total in whole shekels, so that I can understand the scale of savings at a glance.
 6. As a report reader, I want a product count and a list of the product families present, so that I can see what the report covers.
 7. As someone opening the dashboard for the first time, I want to start with the purpose view, so that I can orient myself before reading the formal classifications.
-8. As a report reader, I want to switch between views without changing the underlying report, so that I can compare two explanations of the same savings.
+8. As a report reader, I want to switch between purpose, product type, and provider without changing the underlying report, so that I can compare different breakdowns of the same savings.
 9. As a report reader, I want the date, total and count to match across views, so that I can compare the breakdowns against the same baseline.
 10. As someone unfamiliar with product terminology, I want savings grouped by their usual purpose, so that I can tell where most of my reported savings sit.
 11. As a report reader, I want each purpose group to show its total, count and context, so that I can explain what the group represents.
@@ -55,6 +55,8 @@ Build a desktop-first Hebrew RTL dashboard that displays one synthetic savings r
 
 ## Implementation Decisions
 
+- The provider view groups products by provider ID, shows each provider’s count, subtotal and share of known balances, and expands one card at a time to show individual product types and balances. Sort cards and products by known balance descending with missing balances last. Use a full-width first card and two columns below it, stacking at narrow widths. Keep scenario and view when returning from Data Sources.
+
 - Extend the existing React and TypeScript frontend. Import the local synthetic JSON fixture and keep scenario selection and aggregation separate from the view components. Use the fixture for products, formal labels, locale, currency and the report date.
 - Render one scenario at a time. `?scenario=<id>` opens `mixed-portfolio`, `partial-import`, `one-large-product` or `empty-portfolio`. An absent or unrecognized ID opens `mixed-portfolio`. The default view is `לפי ייעוד`.
 - Set the page language to Hebrew and direction to RTL. Use `he-IL` and `ILS` from the fixture. Handle the report date as date-only. Keep the currency symbol with the whole-shekel value and isolate mixed-direction values.
@@ -76,6 +78,8 @@ Build a desktop-first Hebrew RTL dashboard that displays one synthetic savings r
 - Follow the two 1,380 px Figma frames for the visual hierarchy, typography, color, spacing and proportions. The desktop purpose view uses equal columns. At narrower widths, reflow the cards and stack the distribution card above the product-type list. On mobile, stack the summary with the amount first. Use logical CSS properties, semantic headings and lists, and a text legend that fully describes the chart so the decorative bar can be hidden from assistive technology.
 
 ## Testing Decisions
+
+- Open `?view=provider` and check that the report total and provider subtotals reconcile. Expand a provider with repeated product types and verify each product gets its own row. Check exclusive expansion, zero and missing balances, the single-provider and empty scenarios, and the narrow layout.
 
 - Use the rendered app as the single test seam. Continue the existing Chrome DevTools checks through scenario URLs, links, radio options and buttons. Verify what the reader sees and what happens on navigation.
 - For the default scenario and an unrecognized preview ID, verify the default purpose view and the same 12 products and ₪1,289,040 in both views. Expect three purpose groups with ₪885,010, ₪312,060 and ₪91,970 in order. Expect four types with ₪746,474, ₪138,536, ₪312,060 and ₪91,970 and legend values 58%, 11%, 24% and 7% in order. Verify that switching changes the intro, breakdown and note while preserving the selected scenario, date, total and count.

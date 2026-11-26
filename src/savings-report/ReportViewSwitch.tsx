@@ -5,6 +5,7 @@ import type { ReportView } from "../reportNavigation";
 const viewOptions: ReadonlyArray<{ value: ReportView; label: string }> = [
   { value: "purpose", label: "לפי ייעוד" },
   { value: "product-type", label: "לפי סוג מוצר" },
+  { value: "provider", label: "לפי גוף מנהל" },
 ];
 
 export function ReportViewSwitch({ view, onChange }: { view: ReportView; onChange: (view: ReportView) => void }) {

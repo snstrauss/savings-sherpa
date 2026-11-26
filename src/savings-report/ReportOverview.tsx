@@ -3,6 +3,7 @@ import { ReportSummary } from "./ReportSummary";
 import { ReportViewSwitch } from "./ReportViewSwitch";
 import { ProductTypeView } from "./by-product-type/ProductTypeView";
 import { PurposeView } from "./by-purpose/PurposeView";
+import { ProviderView } from "./by-provider/ProviderView";
 import type { SavingsReport } from "./savingsReport";
 
 type ReportOverviewProps = {
@@ -23,18 +24,27 @@ export function ReportOverview({
       <OverviewIntro view={view} count={report.count} />
       <ReportViewSwitch view={view} onChange={onViewChange} />
       <ReportSummary report={report} />
-      {view === "purpose" ? (
-        <PurposeView groups={report.groups} />
-      ) : (
+      <OverviewBreakdown report={report} view={view} />
+    </>
+  );
+}
+
+function OverviewBreakdown({ report, view }: Pick<ReportOverviewProps, "report" | "view">) {
+  switch (view) {
+    case "purpose":
+      return <PurposeView groups={report.groups} />;
+    case "provider":
+      return <ProviderView scenarioId={report.scenarioId} total={report.balance.amount} />;
+    case "product-type":
+      return (
         <ProductTypeView
           productTypes={report.productTypes}
           balance={report.balance}
           count={report.count}
           scenarioId={report.scenarioId}
         />
-      )}
-    </>
-  );
+      );
+  }
 }
 
 const overviewCopy = {
@@ -45,6 +55,10 @@ const overviewCopy = {
   "product-type": {
     title: "אילו מוצרים פיננסיים יש לי?",
     subtitle: "כמה כסף יש בכל סוג של מוצר שמופיע בדוח?",
+  },
+  provider: {
+    title: "איפה הכסף שלי?",
+    subtitle: "איך החיסכון בדוח מתחלק בין הגופים המנהלים?",
   },
 };
 

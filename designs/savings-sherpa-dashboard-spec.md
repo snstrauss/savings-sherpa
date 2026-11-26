@@ -1,8 +1,8 @@
 # Savings Sherpa — dashboard prototype spec
 
-**Version 0.4 · 26 November 2026**
+**Version 0.5 · 26 November 2026**
 
-Build a desktop-first Hebrew dashboard that helps someone make sense of a savings report. The first prototype compares two ways to answer “Where is my money?” using the same report. It should take a user from the reported total to an understandable breakdown and from a product type to the individual holdings behind its balance. A separate sources screen lets the user see what they could add and try adding reports one at a time.
+Build a desktop-first Hebrew dashboard that helps someone make sense of a savings report. The prototype groups the same report by purpose, product type, or managing provider. It should take a user from the reported total to an understandable breakdown and let them see the individual holdings behind a product type or provider subtotal. A separate sources screen lets the user see what they could add and try adding reports one at a time.
 
 ## 1. Product intent
 
@@ -10,7 +10,7 @@ Savings Sherpa is a personal financial map. The first thing the user wants is a 
 
 The wider product is meant to help users make sense of information from Israeli services such as הר הכסף and הר הביטוח. Over time, the map could help users investigate questions like “Can I afford to take a lower-paying job?” and “When could I retire?” The first iteration focuses on understanding reported savings. It should also make the next piece of information worth finding clear, such as withdrawal dates or conditions.
 
-A successful prototype lets someone explain how much savings the report shows, open a category to see which holdings make up its balance, and find the right source when they want to add more information. Use the two views to learn which one makes that explanation easier and which one helps them match what they see to the report.
+A successful prototype lets someone explain how much savings the report shows, open a category to see which holdings make up its balance, and find the right source when they want to add more information.
 
 ## 2. Inputs and implementation decisions
 
@@ -21,9 +21,9 @@ A successful prototype lets someone explain how much savings the report shows, o
 | [B · לפי סוג מוצר](https://www.figma.com/design/AMk8VmZWArXCb3rMo6FbWj/Untitled?node-id=5-67) | Reference for the product-type view. |
 | [savings-sherpa-mock-data.json](https://chatgpt.com/library?file_id=libfile_341572eabed48191941bf10166b86368&account_id=personal) | Development fixture for holdings, labels and four test scenarios. Place the JSON in the project as a local development fixture. |
 
-**Confirmed direction:** Hebrew and RTL throughout the interface. Show two ways to read the same report. Keep the visual identity and hierarchy of the Hebrew Figma frames.
+**Confirmed direction:** Hebrew and RTL throughout the interface. Keep the visual identity and hierarchy of the Hebrew Figma frames.
 
-**Prototype decisions for this build:** Render one dashboard with a two-option switch, default to `לפי ייעוד`, and use `mixed-portfolio` on initial load. The switch and reduced-width layout extend the desktop Figma concepts. Retain the `Savings Sherpa` wordmark as drawn. “sharpa” is the project name used in discussion, so branding can be revisited independently of this build.
+**Prototype decisions for this build:** Default to `לפי ייעוד` and use `mixed-portfolio` on initial load. The switch and reduced-width layout extend the desktop Figma concepts. Retain the `Savings Sherpa` wordmark as drawn. “sharpa” is the project name used in discussion, so branding can be revisited independently of this build.
 
 Use the existing React and TypeScript frontend. Keep data selection and aggregation separate from the view components. The prototype includes the overview, a product-type detail view, and a separate data-sources view. Use the existing fixture for holdings. Simulate adding a source with a local status change. File uploads, report previews, parsing, account connections, withdrawal eligibility rules, and cash-flow or retirement modeling are future iterations.
 
@@ -31,12 +31,12 @@ Use the existing React and TypeScript frontend. Keep data selection and aggregat
 
 ### Navigation
 
-Add two primary destinations to the shared shell, `תמונת מצב` and `מקורות מידע`. The existing `לפי ייעוד` / `לפי סוג מוצר` control remains inside the overview. Each row in `לפי סוג מוצר` opens an inline preview with a link to the product-type detail view. Reuse the existing visual system for the new screens. Use the two Figma frames as layout references for the overview and the copy below for the implementation.
+Add two primary destinations to the shared shell, `תמונת מצב` and `מקורות מידע`. The view switch belongs inside the overview. Each row in `לפי סוג מוצר` opens an inline preview with a link to the product-type detail view. Use the Figma frames for the purpose and product-type views and the supplied screenshots for the provider cards.
 
 ### Shared shell
 
 1. White header with the green mark and wordmark on the right. Show `נתוני דוגמה` and the report as-of date on the left in the form `נכון ל־{תאריך}`.
-2. Right-aligned page title and subtitle for the selected view. Place the existing native radio control below the intro and above the summary banner. Label it `אופן תצוגה` with the visible options `לפי ייעוד` and `לפי סוג מוצר`. Use native links for destinations and native buttons for actions.
+2. Right-aligned page title and subtitle for the selected view. Place the existing native radio control below the intro and above the summary banner. Label it `אופן תצוגה` with the visible options `לפי ייעוד`, `לפי סוג מוצר`, and `לפי גוף מנהל`. Use native links for destinations and native buttons for actions.
 3. Shared dark-green summary banner with `סך החיסכון לפי הדוח` and the prominent amount on the right. Put the product count and a short list of the product families present in the scenario on the left. The full sample reads `12 מוצרים בדוח` and `קרנות פנסיה, קרנות השתלמות וקופות גמל להשקעה`. Use singular copy for one product.
 4. Switching views updates the intro, breakdown and note. It keeps the report date, total, product count and fixture scenario the same. The Figma comparison heading, A/B captions and component showcase are design-board annotations.
 
@@ -69,6 +69,14 @@ End with the pale-green note `לכמה כסף יש לי גישה עכשיו?` fo
 | `investment_provident_fund` | קופת גמל להשקעה | ₪91,970 · 2 קופות | 7% | `#8C9DB2` |
 
 End with the pale-green note `מה כלול בסכום?`. For complete data use `הסכום כולל את 12 המוצרים שמופיעים בדוח הזה.`, with the dynamic count and singular form. For a partial total use `הסכום כולל רק מוצרים שעבורם מופיעה יתרה בדוח.` When every balance is missing, use `בדוח הזה לא מופיעות יתרות עבור המוצרים.`
+
+### C · לפי גוף מנהל
+
+- Use the title `איפה הכסף שלי?` above the shared report summary.
+- Group products by provider ID. Show the fixture’s provider name, account count, reported subtotal, and share of the report’s known balances. Sort by known subtotal descending with unknown subtotals last. Omit the bar when the provider subtotal is unknown or the report has no positive known total.
+- The first card spans two columns. The remaining cards flow right to left in two columns. At narrow widths, use one column.
+- Expand one card at a time in place. Use `+` when collapsed and `−` when expanded. Show one row per product with its type and balance, ordered by known balance descending with missing balances last. Keep repeated product types as separate rows.
+- Open directly with `?view=provider`. Preserve the selected scenario when switching views and when visiting `מקורות מידע` and returning.
 
 ## 4. Product-type detail
 
@@ -136,6 +144,7 @@ Set `lang="he"` and `dir="rtl"` on the page and use logical CSS properties. At r
 | `empty-portfolio` | The shared header and empty message render cleanly. |
 | Missing balances or all zeros in an added test case | All missing gives an unknown amount. All reported zeros gives ₪0. Neither state renders a proportional bar. |
 | Product-type holdings | Expand `קרן פנסיה חדשה כללית` in place. Verify the two holdings add to 138,536 ₪. Expand another row to close the first. Follow `לתצוגה מפורטת` and return to the same product-type overview and scenario. |
+| Provider holdings | In the mixed report, expand אופק דמו פנסיה וגמל. Verify four products totaling ₪976,770, including two separate investment fund rows. Open another card and verify the first closes. Check zero and unknown balances in the partial report. |
 | Partial and small holdings | Open the study-fund detail in `partial-import`. Verify the reported zero and missing balance appear as separate states. In the default scenario, the 16 ₪ holding remains visible. |
 | Data sources | Open `מקורות מידע`. Use `הוספת דוח` for the credit card report first, then for הר הכסף. Verify that each action updates only its source, both statuses survive in-app navigation, each source has one entry, and the savings total remains the same. The bank report is visible with `בהמשך`. |
 | Desktop and narrow widths | Compare both overview views to their Figma frames around 1,380 px. At 360 px verify that all screens fit without sideways scrolling and that fields stack within each holding. |

@@ -98,7 +98,7 @@ export function formatShare(share: number) {
   return percentFormat.format(share);
 }
 
-function summarizeBalances(products: readonly SavingsProduct[]): Balance {
+export function summarizeBalances(products: readonly SavingsProduct[]): Balance {
   let amount: number | null = null;
   let hasMissingBalance = false;
 
@@ -111,6 +111,16 @@ function summarizeBalances(products: readonly SavingsProduct[]): Balance {
   }
 
   return { amount, hasMissingBalance };
+}
+
+export function getBalanceShare(amount: number | null, total: number | null) {
+  return total !== null && total > 0 && amount !== null ? amount / total : null;
+}
+
+export function compareReportedBalances(left: number | null, right: number | null) {
+  if (left === null) return right === null ? 0 : 1;
+  if (right === null) return -1;
+  return right - left;
 }
 
 function getPurposeGroups(products: readonly SavingsProduct[]): PurposeGroup[] {
@@ -135,9 +145,7 @@ function getProductTypes(
 
     const balance = summarizeBalances(members);
     const isProvidentFund = id === "investment_provident_fund";
-    const share = total !== null && total > 0 && balance.amount !== null
-      ? balance.amount / total
-      : null;
+    const share = getBalanceShare(balance.amount, total);
 
     return [{
       id,
