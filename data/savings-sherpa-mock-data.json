@@ -139,6 +139,7 @@
         },
         {
           "id": "demo-mixed-08",
+          "withdrawal": [{"releaseDate": "2030-07-01"}],
           "productType": "study_fund",
           "providerId": "provider-demo-03",
           "reportedReference": "DEMO-7-234-00883-0",

@@ -1,0 +1,47 @@
+.access-timeline {
+  display: grid;
+  gap: 12px;
+  padding: clamp(16px, 3vi, 30px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  background: var(--surface-card);
+}
+
+.timeline-context, .timeline-products { color: var(--text-secondary); }
+
+.timeline-events, .timeline-products {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline-event {
+  display: grid;
+  gap: 8px;
+  padding: 10px 16px;
+  border-inline-start: 3px solid var(--surface-brand);
+  background: var(--surface-note);
+}
+
+.timeline-products { padding-inline-start: 12px; }
+
+.timeline-amount {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.timeline-amount .balance-amount,
+.timeline-amount .missing-balance { font: inherit; }
+.timeline-amount bdi { white-space: nowrap; }
+.timeline-amount .partial-balance { display: block; }
+
+.timeline-running {
+  padding-block-start: 8px;
+  border-block-start: 1px solid var(--border-subtle);
+  font-weight: 700;
+}

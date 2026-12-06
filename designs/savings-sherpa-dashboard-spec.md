@@ -46,6 +46,8 @@ Ask `כמה מהחיסכון שלי זמין למשיכה?` and lead with the co
 
 Use the local feature spec for the classification rules and fixture examples.
 
+Place `מתי עוד כסף יהיה זמין לי?` directly below the access breakdown. Start at the report date, then show each confirmed future release date with its products, released amount, and running total of known available amounts. Combine releases on the same date. Keep missing amounts visible and mark known running totals as partial when amounts are missing.
+
 ### A · לפי ייעוד
 
 - Title `למה הכסף שלי מיועד?`

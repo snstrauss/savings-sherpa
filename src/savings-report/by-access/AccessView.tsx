@@ -1,6 +1,7 @@
 import { ReportedBalance } from "../ReportedBalance";
 import { ReportSummary } from "../ReportSummary";
 import { formatBalance, formatReportDate, type SavingsReport } from "../savingsReport";
+import { SavingsTimeline } from "./SavingsTimeline";
 import { getSavingsAccess, type AccessGroup, type AvailableAmount } from "./savingsAccess";
 import "./access.css";
 
@@ -18,6 +19,7 @@ export function AccessView({ report }: { report: SavingsReport }) {
           {access.groups.map((group) => <AccessGroupCard key={group.id} group={group} />)}
         </ul>
       </section>
+      <SavingsTimeline asOf={report.asOf} available={access.available} groups={access.groups} />
     </>
   );
 }

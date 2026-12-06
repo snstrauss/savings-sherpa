@@ -82,10 +82,12 @@ Build a desktop-first Hebrew RTL dashboard that displays one synthetic savings r
 - Lead with the available amount before tax or fees on the report date. Keep the reported savings total separate. Show a confirmed positive amount with an uncertainty note when some data is missing. Show `לא ידוע` when missing information could affect the result and there is no confirmed positive amount. Otherwise show the confirmed zero.
 - Use explicit mock withdrawal portions. An entry with no amount covers the whole product. For a split product, allocate the unclassified remainder to unknown access. An unconditional release date on or before the report date counts as available. An unresolved condition takes precedence over a date. Keep missing balances separate from unknown access.
 - Show populated groups in order: available, known future date, condition, unknown. Size the bar using the known report total when it is positive. Expand one group at a time to see product types, providers, amounts, dates and conditions. Sort dated entries by earliest release. Explain what information to look for by the unknown group.
+- Place the savings timeline directly below the access breakdown. Start with the available amount at the report date. Combine confirmed future releases by date, earliest first. Show the products, amount released on that date, and running known amount before deductions. Display dated rows with missing balances and mark running amounts as partial when information is missing. Show a brief message if the report has no confirmed future release dates.
 
 ## Testing Decisions
 
 - For savings access, split the ₪152,740 study fund into ₪30,000 available, ₪70,000 dated, and ₪52,740 unknown. The ₪746,280 pension is condition-based. The groups must reconcile to ₪1,289,040. Check a release date equal to the report date, a date with a missing balance, a confirmed zero, unknown access, and the empty state. Check direct links, inline expansion, and Data Sources navigation.
+- In the mixed report, verify that the timeline shows ₪30,000 at the report date, ₪100,000 on 1 January 2028, and ₪143,120 on 1 July 2030 after the ₪43,120 study fund release. In the partial report, verify that a known release date remains visible when its balance is missing.
 
 - Open `?view=provider` and check that the report total and provider subtotals reconcile. Expand a provider with repeated product types and verify each product gets its own row. Check exclusive expansion, zero and missing balances, the single-provider and empty scenarios, and the narrow layout.
 
